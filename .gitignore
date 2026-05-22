@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Environment files — never commit real credentials
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -25,3 +30,6 @@ dist-ssr
 
 BLOCKERS.md
 ORCHESTRATOR_STATE.md
+
+# Claude Code internal state
+.claude/

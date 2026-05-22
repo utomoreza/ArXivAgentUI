@@ -127,14 +127,16 @@ describe('Sidebar — assembled with real sub-components', () => {
     expect(content).toContain('Logo')
   })
 
-  it('imports ViewToggle', () => {
+  it('renders Daily and Weekly navigation', () => {
     content = readProjectFile('src/components/layout/Sidebar.tsx')
-    expect(content).toContain('ViewToggle')
+    expect(content).toContain('daily')
+    expect(content).toContain('weekly')
   })
 
-  it('imports DateNavigator', () => {
+  it('renders prev/next date navigation', () => {
     content = readProjectFile('src/components/layout/Sidebar.tsx')
-    expect(content).toContain('DateNavigator')
+    expect(content).toContain('handlePrev')
+    expect(content).toContain('handleNext')
   })
 
   it('imports DigestList', () => {

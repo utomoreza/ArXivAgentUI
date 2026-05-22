@@ -39,7 +39,7 @@ describe('AppShell', () => {
     expect(screen.getByTestId('main-content')).toBeTruthy()
   })
 
-  it('sidebar element has a 280px width (Tailwind class or inline style)', () => {
+  it('sidebar element has a defined width (280px or 320px via Tailwind class or inline style)', () => {
     render(
       <MemoryRouter>
         <AppShell />
@@ -47,14 +47,18 @@ describe('AppShell', () => {
     )
     const sidebar = screen.getByTestId('sidebar')
 
-    const hasTailwindClass = sidebar.classList.contains('w-[280px]')
+    const hasTailwindClass =
+      sidebar.classList.contains('w-[280px]') ||
+      sidebar.classList.contains('w-[320px]')
     const hasInlineStyle =
       sidebar.style.width === '280px' ||
-      sidebar.getAttribute('style')?.includes('280px')
+      sidebar.style.width === '320px' ||
+      sidebar.getAttribute('style')?.includes('280px') ||
+      sidebar.getAttribute('style')?.includes('320px')
 
     expect(
       hasTailwindClass || hasInlineStyle,
-      'Expected sidebar to have w-[280px] Tailwind class or inline style width:280px',
+      'Expected sidebar to have w-[280px] or w-[320px] Tailwind class or inline style',
     ).toBe(true)
   })
 

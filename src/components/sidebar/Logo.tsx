@@ -1,23 +1,33 @@
 export default function Logo() {
   return (
-    <div className="flex items-center gap-2 p-4">
-      <div
-        className="flex items-center justify-center px-2 py-1 rounded-full font-mono text-white"
-        style={{ background: 'var(--color-bg)', fontSize: '18px' }}
-      >
-        χν
+    <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+      <div style={{
+        width: 22, height: 22, borderRadius: 5,
+        background: 'var(--color-text)',
+        display: 'grid', placeItems: 'center', flexShrink: 0,
+      }}>
+        <span style={{
+          color: 'var(--color-surface)',
+          fontFamily: "'JetBrains Mono', monospace",
+          fontSize: 11, fontWeight: 700,
+          letterSpacing: '-0.04em',
+        }}>
+          χν
+        </span>
       </div>
       <div>
-        <div
-          className="font-bold"
-          style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: '16px', color: 'var(--color-text)' }}
-        >
+        <div style={{
+          fontWeight: 600, fontSize: 13,
+          letterSpacing: '-0.01em',
+          color: 'var(--color-text)',
+          fontFamily: "'Inter Tight', sans-serif",
+        }}>
           ArXivAgent
         </div>
-        <div
-          className="font-mono"
-          style={{ fontSize: '9px', color: 'var(--color-muted)' }}
-        >
+        <div style={{
+          fontFamily: "'JetBrains Mono', monospace",
+          fontSize: 9.5, color: 'var(--color-text3)', marginTop: 1,
+        }}>
           ML Research Digest
         </div>
       </div>
