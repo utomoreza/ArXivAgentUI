@@ -1,73 +1,66 @@
-# React + TypeScript + Vite
+# ArXivAgent UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React frontend for [ArXivAgent](https://github.com/utomoreza/ArXivAgent) — an ML research digest that monitors arXiv daily, summarises papers, and answers questions about them.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 19** + **TypeScript 5** (strict)
+- **Vite 8** with `@tailwindcss/vite` (Tailwind CSS v4)
+- **React Router v7** — `createBrowserRouter`, nested routes
+- **SWR 2** — data fetching with shared cache
+- **Vitest** + **@testing-library/react** — unit + integration tests
 
-## React Compiler
+## Prerequisites
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js ≥ 20
+- A running ArXivAgent backend (see [ArXivAgent](https://github.com/utomoreza/ArXivAgent))
 
-## Expanding the ESLint configuration
+## Setup
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+cp .env.example .env   # then edit VITE_API_BASE_URL if needed
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The dev server starts at `http://localhost:5173` and proxies `/digests` and `/qa` to the backend automatically.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Environment variables
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Variable | Default | Description |
+|---|---|---|
+| `VITE_API_BASE_URL` | _(empty — uses Vite proxy)_ | Backend base URL. Leave empty in local dev; set to the full URL in production. |
+
+Copy `.env.example` to `.env` and adjust as needed. Never commit `.env`.
+
+## Available scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start dev server with HMR |
+| `npm run build` | Production build to `dist/` |
+| `npm run preview` | Preview production build locally |
+| `npm test` | Run tests in watch mode |
+| `npm run test:run` | Run tests once (CI mode) |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript type check |
+
+## Project structure
+
 ```
+src/
+  components/
+    layout/       # AppShell, Sidebar, MainContent
+    qa/           # QAPanel, SuggestedPrompts, MessageBubble, SourceList
+    sidebar/      # Logo, DigestList, StatusPill, Badge
+  pages/          # AskPage, DailyPage, WeeklyPage, RedirectPage
+  hooks/          # useQA, useDailyDigest, useWeeklyDigest
+  router.tsx
+  index.css       # design tokens (CSS custom properties)
+  __tests__/
+```
+
+## Backend
+
+This UI consumes the ArXivAgent REST API. See the backend repo for setup, Docker Compose configuration, and API documentation:
+👉 https://github.com/utomoreza/ArXivAgent
