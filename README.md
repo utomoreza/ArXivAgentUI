@@ -2,6 +2,10 @@
 
 React frontend for [ArXivAgent](https://github.com/utomoreza/ArXivAgent) — an ML research digest that monitors arXiv daily, summarises papers, and answers questions about them.
 
+The UI closely matches the reference design (`ArXivAgent _standalone_.html`): a macOS-style browser chrome wrapper with a warm parchment palette, a 320 px sidebar showing a 14-day date strip with per-day status dots and a paper list, and a main content area for daily/weekly digests and a Q&A chat view.
+
+![ArXivAgent UI design preview](docs/design-preview.png)
+
 ## Stack
 
 - **React 19** + **TypeScript 5** (strict)
